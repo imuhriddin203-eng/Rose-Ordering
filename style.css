@@ -1,7 +1,7 @@
 :root {
-  --primary: #be123c;
-  --primary-dark: #9f1239;
-  --green: #15803d;
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
+  --accent: #0284c7;
   --bg: #f8fafc;
   --card: #ffffff;
   --text: #0f172a;
@@ -46,28 +46,34 @@ body {
 }
 
 .logo {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
 }
 
 .header-link {
   text-decoration: none;
   color: var(--text);
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
 /* Hero */
 .hero {
-  background: linear-gradient(135deg, #fff1f2 0%, #f0fdf4 100%);
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
   padding: 48px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .badge {
   display: inline-block;
-  background: #dcfce7;
-  color: var(--green);
+  background: #dbeafe;
+  color: var(--primary-dark);
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -83,7 +89,7 @@ body {
 }
 
 .hero p {
-  color: var(--muted);
+  color: #334155;
   max-width: 600px;
   margin-bottom: 24px;
 }
@@ -188,9 +194,9 @@ body {
 }
 
 .tab.active {
-  background: var(--text);
+  background: var(--primary);
   color: #fff;
-  border-color: var(--text);
+  border-color: var(--primary);
 }
 
 .product-grid {
@@ -211,7 +217,7 @@ body {
 .card-img-wrap {
   position: relative;
   height: 210px;
-  background: #ffe4e6;
+  background: #dbeafe;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,14 +239,14 @@ body {
   font-weight: 700;
 }
 
-.tag-kochat {
-  background: #dcfce7;
-  color: var(--green);
+.tag-paket {
+  background: #eff6ff;
+  color: var(--primary-dark);
 }
 
-.tag-kesma {
-  background: #ffe4e6;
-  color: var(--primary);
+.tag-toplam {
+  background: #e0f2fe;
+  color: #0369a1;
 }
 
 .card-body {
@@ -257,7 +263,8 @@ body {
 
 .card-meta {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--accent);
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
@@ -306,6 +313,55 @@ body {
   cursor: pointer;
 }
 
+/* Guide */
+.guide-section {
+  margin-top: 48px;
+  padding: 36px 0;
+  background: #eff6ff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-section h2 {
+  margin-bottom: 20px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.guide-step {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.guide-step h4 {
+  margin-bottom: 6px;
+}
+
+.guide-step p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 /* Floating Cart */
 .floating-cart {
   position: fixed;
@@ -314,7 +370,7 @@ body {
   transform: translateX(-50%);
   width: calc(100% - 32px);
   max-width: 500px;
-  background: var(--green);
+  background: var(--primary-dark);
   color: #fff;
   padding: 15px 20px;
   border-radius: 14px;
@@ -322,7 +378,7 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 1rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 25px rgba(29, 78, 216, 0.35);
   cursor: pointer;
   z-index: 90;
 }
@@ -397,12 +453,12 @@ form textarea {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 16px; /* Telefonda avtomatik kattalashib ketmasligi uchun */
+  font-size: 16px;
 }
 
 .footer {
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
-  margin-top: 48px;
+  margin-top: 36px;
 }
