@@ -1,1 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ko'k Atirgul Urug'lari — Rasmiy Do'kon</title>
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <header class="hero">
+        <div class="container">
+            <div class="badge">Noyob nav • Yuqori unuvchanlik (94%)</div>
+            <div class="rose-illustration">
+                <svg viewBox="0 0 120 120" width="90" height="90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="54" fill="url(#glow)" fill-opacity="0.25"/>
+                    <path d="M60 22C45 22 34 34 34 48C34 65 50 76 60 82C70 76 86 65 86 48C86 34 75 22 60 22Z" fill="url(#roseGrad)"/>
+                    <path d="M60 30C51 30 44 37 44 46C44 56 54 63 60 67C66 63 76 56 76 46C76 37 69 30 60 30Z" fill="#00D2FF" fill-opacity="0.6"/>
+                    <path d="M60 82V106M60 94L46 86M60 98L74 90" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
+                    <defs>
+                        <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) scale(54)">
+                            <stop stop-color="#00D2FF"/>
+                            <stop offset="1" stop-color="#0A0E17" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="roseGrad" x1="34" y1="22" x2="86" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00D2FF"/>
+                            <stop offset="1" stop-color="#1E3C72"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Qirollik Ko'k Atirgul Urug'lari</h1>
+            <p class="subtitle">Bog'ingiz va xonadoningiz uchun noyob, xushbo'y va sovuqqa chidamli golland navli ko'k atirgul urug'lari.</p>
+            <a href="#order-section" class="btn-primary">Buyurtma berish</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Afzalliklar -->
+        <section class="features">
+            <div class="feature-card">
+                <span class="icon">🌱</span>
+                <h3>Tez unib chiqadi</h3>
+                <p>Maxsus ishlov berilgan urug'lar 10–14 kun ichida nish uradi.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">❄️</span>
+                <h3>Iqlimga mos</h3>
+                <p>O'zbekiston sharoitida ham tuvakda, ham ochiq yerda o'sadi.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🚚</span>
+                <h3>Tezkor yetkazish</h3>
+                <p>Barcha viloyatlarga 1–3 kun ichida pochta yoki kuryer orqali.</p>
+            </div>
+        </section>
+
+        <!-- Ekish qo'llanmasi -->
+        <section class="guide">
+            <h2>Ekish bo'yicha qisqa qo'llanma</h2>
+            <ol class="steps">
+                <li><strong>Namlang:</strong> Urug'larni 24 soat davomida iliq suvda yoki nam paxta orasida saqlang.</li>
+                <li><strong>Tuproq tayyorlang:</strong> Yumshoq, unumdor va drenajli tuproq solingan tuvak tanlang.</li>
+                <li><strong>Eking:</strong> Urug'larni 0.5–1 sm chuqurlikka joylashtirib, ustini yengil tuproq bilan yoping.</li>
+                <li><strong>Parvarish:</strong> +20°C...+25°C haroratda yorug' joyda saqlang va purkagich bilan sug'oring.</li>
+            </ol>
+        </section>
+
+        <!-- Buyurtma berish bo'limi -->
+        <section id="order-section" class="order-box">
+            <h2>To'plamni tanlang</h2>
+            <div class="packages" id="packages-list">
+                <div class="package-card active" data-name="Boshlang'ich (20 dona urug')" data-price="45000">
+                    <div class="pkg-info">
+                        <h4>Boshlang'ich to'plam</h4>
+                        <p>20 dona sara ko'k atirgul urug'i</p>
+                    </div>
+                    <div class="pkg-price">45 000 so'm</div>
+                </div>
+
+                <div class="package-card" data-name="Ommabop (50 dona urug' + o'g'it)" data-price="89000">
+                    <div class="popular-tag">Eng ko'p sotilgan</div>
+                    <div class="pkg-info">
+                        <h4>Ommabop to'plam</h4>
+                        <p>50 dona urug' + ildiz o'stiruvchi o'g'it</p>
+                    </div>
+                    <div class="pkg-price">89 000 so'm</div>
+                </div>
+
+                <div class="package-card" data-name="Professional (100 dona + qo'llanma)" data-price="149000">
+                    <div class="pkg-info">
+                        <h4>Professional to'plam</h4>
+                        <p>100 dona urug' + maxsus o'g'it + qo'llanma</p>
+                    </div>
+                    <div class="pkg-price">149 000 so'm</div>
+                </div>
+            </div>
+
+            <!-- Miqdor va umumiy narx -->
+            <div class="quantity-row">
+                <span>To'plam soni:</span>
+                <div class="qty-controls">
+                    <button type="button" id="qty-minus">−</button>
+                    <span id="qty-value">1</span>
+                    <button type="button" id="qty-plus">+</button>
+                </div>
+            </div>
+
+            <div class="total-row">
+                <span>Jami to'lov:</span>
+                <strong id="total-price">45 000 so'm</strong>
+            </div>
+
+            <!-- Mijoz ma'lumotlari formasi -->
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="customer-name">Ismingiz *</label>
+                    <input type="text" id="customer-name" placeholder="Masalan: Sardor" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-phone">Telefon raqamingiz *</label>
+                    <input type="tel" id="customer-phone" placeholder="+998 90 123 45 67" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-region">Viloyat / Shahar *</label>
+                    <select id="customer-region" required>
+                        <option value="" disabled selected>Hududni tanlang</option>
+                        <option value="Toshkent shahri">Toshkent shahri</option>
+                        <option value="Toshkent viloyati">Toshkent viloyati</option>
+                        <option value="Andijon">Andijon viloyati</option>
+                        <option value="Buxoro">Buxoro viloyati</option>
+                        <option value="Farg'ona">Farg'ona viloyati</option>
+                        <option value="Jizzax">Jizzax viloyati</option>
+                        <option value="Xorazm">Xorazm viloyati</option>
+                        <option value="Namangan">Namangan viloyati</option>
+                        <option value="Navoiy">Navoiy viloyati</option>
+                        <option value="Qashqadaryo">Qashqadaryo viloyati</option>
+                        <option value="Qoraqalpog'iston">Qoraqalpog'iston Respublikasi</option>
+                        <option value="Samarqand">Samarqand viloyati</option>
+                        <option value="Sirdaryo">Sirdaryo viloyati</option>
+                        <option value="Surxondaryo">Surxondaryo viloyati</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-address">Tuman / Mo'ljal (ixtiyoriy)</label>
+                    <input type="text" id="customer-address" placeholder="Masalan: Chilonzor tumani">
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-submit">Buyurtmani tasdiqlash</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Ko'k Atirgul Urug'lari. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Tasdiqlash oynasi -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="check-icon">✓</div>
+            <h3>Buyurtmangiz qabul qilindi!</h3>
+            <p>Tez orada operatorimiz siz bilan bog'lanib, yetkazib berish tafsilotlarini aniqlashtiradi.</p>
+            <button type="button" id="close-modal-btn" class="btn-primary">Yopish</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
