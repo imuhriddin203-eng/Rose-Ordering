@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atirgul Bog‘i — Ko‘chatlar va Kesma Atirgullar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Yuqori panel -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">🌹 <span>Atirgul Bog‘i</span></div>
+      <a href="#catalog" class="header-link">Katalog</a>
+    </div>
+  </header>
+
+  <!-- Asosiy ekran -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">To‘g‘ridan-to‘g‘ri bog‘bondan • Birinchi qo‘l</span>
+      <h1>Sifatli atirgul ko‘chatlari va buyurtmaga yangi uzilgan gullar</h1>
+      <p>Nav tozaligiga 100% kafolat. Ko‘chatlarni O‘zbekiston bo‘ylab yetkazib beramiz, kesma atirgullarni esa buyurtmangizga qarab yangi uzib tayyorlaymiz.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Ko‘chatlarni ko‘rish</a>
+        <button class="btn btn-outline" onclick="filterProducts('kesma', document.querySelector('[data-cat=kesma]'))">Kesma gul zakaz qilish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Afzalliklar -->
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <strong>🌱 Kuchli ildiz tizimi</strong>
+        <p>Payvandlangan, iqlimga moslashgan va tutib ketish darajasi yuqori ko‘chatlar.</p>
+      </div>
+      <div class="feature-card">
+        <strong>✂️ Zakazga yangi uziladi</strong>
+        <p>Kesma atirgullar do‘konda turib qolmagan — faqat buyurtma tushganda uziladi.</p>
+      </div>
+      <div class="feature-card">
+        <strong>🚚 Viloyatlarga yetkazish</strong>
+        <p>Ildizi namlangan va maxsus qadoqlangan holda barcha hududlarga yuboriladi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog -->
+  <main id="catalog" class="container catalog-section">
+    <div class="catalog-header">
+      <h2>Mahsulotlar katalogi</h2>
+      <div class="filter-tabs">
+        <button class="tab active" data-cat="all" onclick="filterProducts('all', this)">Barchasi</button>
+        <button class="tab" data-cat="kochat" onclick="filterProducts('kochat', this)">🌱 Ko‘chatlar</button>
+        <button class="tab" data-cat="kesma" onclick="filterProducts('kesma', this)">🌹 Kesma gul (Zakazga)</button>
+      </div>
+    </div>
+
+    <div id="product-list" class="product-grid"></div>
+  </main>
+
+  <!-- Pastki suzuvchi savatcha tugmasi -->
+  <div id="floating-cart" class="floating-cart hidden" onclick="openCart()">
+    <span>🛒 Savatchada: <strong id="cart-count">0</strong> ta</span>
+    <span id="cart-total-bar">0 so‘m →</span>
+  </div>
+
+  <!-- Buyurtma berish oynasi (Modal) -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Buyurtmani rasmiylashtirish</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <span>Jami summa:</span>
+        <strong id="modal-total">0 so‘m</strong>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event)">
+        <label>Ismingiz *</label>
+        <input type="text" id="cust-name" placeholder="Masalan: Jasurbek" required />
+
+        <label>Telefon raqamingiz *</label>
+        <input type="tel" id="cust-phone" placeholder="+998 90 123 45 67" required />
+
+        <label>Yetkazib berish usuli</label>
+        <select id="cust-delivery">
+          <option value="Pochta / Kuryer orqali (Viloyatlarga)">Pochta / Kuryer orqali (Viloyatlarga)</option>
+          <option value="Mahalliy yetkazib berish">Mahalliy yetkazib berish</option>
+          <option value="Bog‘dan o‘zim olib ketaman">Bog‘dan o‘zim olib ketaman</option>
+        </select>
+
+        <label>Manzil va izoh (qaysi kunga kerakligi)</label>
+        <textarea id="cust-address" rows="2" placeholder="Viloyat, tuman yoki kesma gul uchun kerakli sana..."></textarea>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+          Telegram orqali buyurtma yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Atirgul Bog‘i — Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
