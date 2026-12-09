@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atirgul Bog‘i — Ko‘chatlar va Kesma Atirgullar</title>
+  <title>BlueRose Seeds — Noyob Ko‘k Atirgul Urug‘lari</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,20 +11,23 @@
   <!-- Yuqori panel -->
   <header class="header">
     <div class="container header-inner">
-      <div class="logo">🌹 <span>Atirgul Bog‘i</span></div>
-      <a href="#catalog" class="header-link">Katalog</a>
+      <div class="logo">💙 <span>BlueRose Seeds</span></div>
+      <nav class="nav-links">
+        <a href="#catalog" class="header-link">Urug‘lar</a>
+        <a href="#guide" class="header-link">Ekish usuli</a>
+      </nav>
     </div>
   </header>
 
   <!-- Asosiy ekran -->
   <section class="hero">
     <div class="container">
-      <span class="badge">To‘g‘ridan-to‘g‘ri bog‘bondan • Birinchi qo‘l</span>
-      <h1>Sifatli atirgul ko‘chatlari va buyurtmaga yangi uzilgan gullar</h1>
-      <p>Nav tozaligiga 100% kafolat. Ko‘chatlarni O‘zbekiston bo‘ylab yetkazib beramiz, kesma atirgullarni esa buyurtmangizga qarab yangi uzib tayyorlaymiz.</p>
+      <span class="badge">Saralangan urug‘lar • O‘zbekiston bo‘ylab yetkazish</span>
+      <h1>Noyob ko‘k va moviy atirgul urug‘lari — uyingizda o‘stiring</h1>
+      <p>Yuqori unuvchanlikka ega saralangan ko‘k atirgul urug‘lari. Har bir buyurtmaga urug‘larni sovuq stratifikatsiya qilish va undirish bo‘yicha batafsil yo‘riqnoma qo‘shib beriladi.</p>
       <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">Ko‘chatlarni ko‘rish</a>
-        <button class="btn btn-outline" onclick="filterProducts('kesma', document.querySelector('[data-cat=kesma]'))">Kesma gul zakaz qilish</button>
+        <a href="#catalog" class="btn btn-primary">Urug‘ paketlarini tanlash</a>
+        <a href="#guide" class="btn btn-outline">Undirish qo‘llanmasi</a>
       </div>
     </div>
   </section>
@@ -33,16 +36,16 @@
   <section class="features">
     <div class="container features-grid">
       <div class="feature-card">
-        <strong>🌱 Kuchli ildiz tizimi</strong>
-        <p>Payvandlangan, iqlimga moslashgan va tutib ketish darajasi yuqori ko‘chatlar.</p>
+        <strong>🌱 Yuqori unuvchanlik</strong>
+        <p>Yangi mavsum hosilidan olingan, namlikdan himoyalangan zip-paketlarda saqlanadi.</p>
       </div>
       <div class="feature-card">
-        <strong>✂️ Zakazga yangi uziladi</strong>
-        <p>Kesma atirgullar do‘konda turib qolmagan — faqat buyurtma tushganda uziladi.</p>
+        <strong>📖 Bepul qo‘llanma</strong>
+        <p>Urug‘larni muzlatkichda tayyorlash (stratifikatsiya) va tuvakka ekish bo‘yicha aniq ko‘rsatma.</p>
       </div>
       <div class="feature-card">
-        <strong>🚚 Viloyatlarga yetkazish</strong>
-        <p>Ildizi namlangan va maxsus qadoqlangan holda barcha hududlarga yuboriladi.</p>
+        <strong>📦 Pochta orqali yetkazish</strong>
+        <p>O‘zbekistonning barcha viloyat va tumanlariga pochta yoki kuryer orqali tez yuboriladi.</p>
       </div>
     </div>
   </section>
@@ -50,20 +53,44 @@
   <!-- Katalog -->
   <main id="catalog" class="container catalog-section">
     <div class="catalog-header">
-      <h2>Mahsulotlar katalogi</h2>
+      <h2>Ko‘k atirgul urug‘lari katalogi</h2>
       <div class="filter-tabs">
         <button class="tab active" data-cat="all" onclick="filterProducts('all', this)">Barchasi</button>
-        <button class="tab" data-cat="kochat" onclick="filterProducts('kochat', this)">🌱 Ko‘chatlar</button>
-        <button class="tab" data-cat="kesma" onclick="filterProducts('kesma', this)">🌹 Kesma gul (Zakazga)</button>
+        <button class="tab" data-cat="paket" onclick="filterProducts('paket', this)">🌱 Urug‘ paketlari</button>
+        <button class="tab" data-cat="toplam" onclick="filterProducts('toplam', this)">🎁 Katta to‘plamlar</button>
       </div>
     </div>
 
     <div id="product-list" class="product-grid"></div>
   </main>
 
+  <!-- Ekish qo'llanmasi -->
+  <section id="guide" class="guide-section">
+    <div class="container">
+      <h2>Urug‘ni to‘g‘ri undirish (3 oddiy qadam)</h2>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <h4>Namlab tayyorlash</h4>
+          <p>Urug‘larni 24 soat davomida iliq suvda (yoki nam paxta orasida) ivitib qo‘ying.</p>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <h4>Sovuq stratifikatsiya</h4>
+          <p>Nam salfetka orasidagi urug‘larni zip-paketga solib, muzlatkichning sabzavot bo‘limida (+2...+5°C) 2–3 hafta saqlang.</p>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <h4>Unish va ko‘chirish</h4>
+          <p>Nihol chiqargach, yumshoq torfli tuproqqa 0.5 sm chuqurlikda eking va yorug‘ joyda parvarishlang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Pastki suzuvchi savatcha tugmasi -->
   <div id="floating-cart" class="floating-cart hidden" onclick="openCart()">
-    <span>🛒 Savatchada: <strong id="cart-count">0</strong> ta</span>
+    <span>🛒 Tanlandi: <strong id="cart-count">0</strong> ta paket</span>
     <span id="cart-total-bar">0 so‘m →</span>
   </div>
 
@@ -84,20 +111,20 @@
 
       <form id="order-form" onsubmit="submitOrder(event)">
         <label>Ismingiz *</label>
-        <input type="text" id="cust-name" placeholder="Masalan: Jasurbek" required />
+        <input type="text" id="cust-name" placeholder="Masalan: Sardorbek" required />
 
         <label>Telefon raqamingiz *</label>
         <input type="tel" id="cust-phone" placeholder="+998 90 123 45 67" required />
 
         <label>Yetkazib berish usuli</label>
         <select id="cust-delivery">
-          <option value="Pochta / Kuryer orqali (Viloyatlarga)">Pochta / Kuryer orqali (Viloyatlarga)</option>
+          <option value="O‘zbekiston pochtasi (Viloyat/tumanlarga)">O‘zbekiston pochtasi (Viloyat/tumanlarga)</option>
+          <option value="BTS / Fargo kuryer xizmati">BTS / Fargo kuryer xizmati</option>
           <option value="Mahalliy yetkazib berish">Mahalliy yetkazib berish</option>
-          <option value="Bog‘dan o‘zim olib ketaman">Bog‘dan o‘zim olib ketaman</option>
         </select>
 
-        <label>Manzil va izoh (qaysi kunga kerakligi)</label>
-        <textarea id="cust-address" rows="2" placeholder="Viloyat, tuman yoki kesma gul uchun kerakli sana..."></textarea>
+        <label>Viloyat, tuman va aniq manzil *</label>
+        <textarea id="cust-address" rows="2" placeholder="Masalan: Samarqand shahri, 5-pochta bo‘limi..." required></textarea>
 
         <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
           Telegram orqali buyurtma yuborish
@@ -108,7 +135,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 Atirgul Bog‘i — Barcha huquqlar himoyalangan.</p>
+      <p>© 2026 BlueRose Seeds — Ko‘k atirgul urug‘lari do‘koni.</p>
     </div>
   </footer>
 
