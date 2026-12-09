@@ -1,66 +1,66 @@
-// 1. TELEGRAM BOT SOZLAMALARI (O'zingiznikini yozing)
+// 1. TELEGRAM BOT SOZLAMALARI
 const CONFIG = {
   BOT_TOKEN: "BU_YERGA_BOT_TOKEN_YOZING", // @BotFather dan olinadi
   CHAT_ID: "BU_YERGA_CHAT_ID_YOZING",     // @userinfobot dan olinadi
-  FALLBACK_TELEGRAM: "https://t.me/username" // Token kiritilmagan bo'lsa zaxira havola
+  FALLBACK_TELEGRAM: "https://t.me/username"
 };
 
-// 2. ATIRGUL NAVLARI VA NARXLARI
+// 2. KO'K ATIRGUL URUG'LARI KATALOGI (Narx va dona sonini o'zingizga moslang)
 const PRODUCTS = [
   {
     id: 1,
-    category: "kochat",
-    name: "Black Magic (Ko‘chat)",
-    meta: "Chayno-gibrid • Tuvakda (ZKS) • 2 yillik",
-    desc: "To‘q qizil baxmal rangli, yirik gulli nav. Issiq va sovuqqa chidamli, ildizi baquvvat.",
-    price: 25000,
-    unit: "1 dona",
+    category: "paket",
+    name: "Royal Blue (Qirollik ko‘k atirguli)",
+    meta: "1 paket = 15 dona urug‘ • Tuvak va ochiq maydon uchun",
+    desc: "To‘q ko‘k tusli yirik gulli nav urug‘lari. Uy sharoitida tuvakda ham, bog‘da ham o‘stirish mumkin.",
+    price: 35000,
+    unit: "15 dona",
     minQty: 1,
-    image: "images/black-magic.jpg"
+    image: "images/royal-blue.jpg"
   },
   {
     id: 2,
-    category: "kochat",
-    name: "Red Eden — Chirmashuvchi",
-    meta: "Pletistaya • Ochiq/yopiq ildiz • Baland o‘suvchi",
-    desc: "Devor, darvoza va arkalar uchun ideal chirmashuvchi atirgul ko‘chati. Yoz bo‘yi gullaydi.",
-    price: 30000,
-    unit: "1 dona",
+    category: "paket",
+    name: "Blue Moon (Moviy-binafsha atirgul)",
+    meta: "1 paket = 15 dona urug‘ • Xushbo‘y hidli",
+    desc: "Nozik moviy-binafsha rangli va kuchli yoqimli hidga ega mashhur nav urug‘lari.",
+    price: 35000,
+    unit: "15 dona",
     minQty: 1,
-    image: "images/red-eden.jpg"
+    image: "images/blue-moon.jpg"
   },
   {
     id: 3,
-    category: "kochat",
-    name: "Jumilia (Oq-pushti ko‘chat)",
-    meta: "Chayno-gibrid • Payvandlangan",
-    desc: "Chetlari pushti hoshiyali nafis nav. Bog‘ va hovli bezagi hamda kesish uchun juda mos.",
-    price: 25000,
-    unit: "1 dona",
+    category: "paket",
+    name: "Midnight Blue (Tungi ko‘k atirgul)",
+    meta: "1 paket = 20 dona urug‘ • Butasimon",
+    desc: "To‘q binafsha-ko‘k tusli, ko‘p g‘uncha tuguvchi chidamli butasimon atirgul urug‘lari.",
+    price: 40000,
+    unit: "20 dona",
     minQty: 1,
-    image: "images/jumilia.jpg"
+    image: "images/midnight-blue.jpg"
   },
   {
     id: 4,
-    category: "kesma",
-    name: "Red Naomi — Kesma atirgul",
-    meta: "Oldindan zakazga • Bo‘yi 70–80 sm • Min: 15 dona",
-    desc: "Buyurtmangizga qarab bog‘dan yangi uziladi. Suvda 10–14 kungacha so‘limay turadi.",
-    price: 10000,
-    unit: "1 dona",
-    minQty: 15,
-    image: "images/red-naomi.jpg"
+    category: "toplam",
+    name: "Mix To‘plam (3 xil ko‘k-moviy nav)",
+    meta: "1 to‘plam = 45 dona urug‘ • Tejamkor",
+    desc: "Royal Blue, Blue Moon va Midnight Blue navlaridan 15 donadan jami 45 ta urug‘ va ekish qo‘llanmasi.",
+    price: 85000,
+    unit: "45 dona",
+    minQty: 1,
+    image: "images/blue-mix.jpg"
   },
   {
     id: 5,
-    category: "kesma",
-    name: "Avalanche Oq — Kesma atirgul",
-    meta: "Oldindan zakazga • Bo‘yi 60–70 sm • Min: 20 dona",
-    desc: "To‘y, tadbir va guldastalar uchun yirik g‘unchali oq atirgul. 1 kun oldin zakaz qilinadi.",
-    price: 9000,
-    unit: "1 dona",
-    minQty: 20,
-    image: "images/avalanche.jpg"
+    category: "toplam",
+    name: "Bog‘bon To‘plami (100 dona urug‘)",
+    meta: "1 to‘plam = 100 dona urug‘ • Ulgurji narx",
+    desc: "Ko‘chat yetishtiruvchilar va katta bog‘ egalari uchun saralangan 100 dona ko‘k atirgul urug‘i.",
+    price: 150000,
+    unit: "100 dona",
+    minQty: 1,
+    image: "images/blue-bulk.jpg"
   }
 ];
 
@@ -79,14 +79,14 @@ function renderProducts() {
 
   container.innerHTML = filtered.map(p => {
     const qty = cart[p.id] || 0;
-    const tagClass = p.category === "kochat" ? "tag-kochat" : "tag-kesma";
-    const tagText = p.category === "kochat" ? "🌱 Ko‘chat" : "🌹 Zakazga kesma";
+    const tagClass = p.category === "paket" ? "tag-paket" : "tag-toplam";
+    const tagText = p.category === "paket" ? "🌱 Urug‘ paketi" : "🎁 Katta to‘plam";
 
     return `
       <div class="card">
         <div class="card-img-wrap">
           <span class="card-tag ${tagClass}">${tagText}</span>
-          <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.innerHTML += '<span style=font-size:3rem>🌹</span>'" />
+          <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.innerHTML += '<span style=font-size:3rem>💙</span>'" />
         </div>
         <div class="card-body">
           <h3 class="card-title">${p.name}</h3>
@@ -95,7 +95,7 @@ function renderProducts() {
           <div class="card-footer">
             <div class="price">${formatSum(p.price)} <small>/ ${p.unit}</small></div>
             ${qty === 0
-              ? `<button class="btn btn-primary" onclick="changeQty(${p.id}, ${p.minQty})">+ Tanlash</button>`
+              ? `<button class="btn btn-primary" onclick="changeQty(${p.id}, 1)">+ Tanlash</button>`
               : `<div class="qty-controls">
                   <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
                   <strong>${qty}</strong>
@@ -117,14 +117,13 @@ function filterProducts(cat, btn) {
 }
 
 function changeQty(id, delta) {
-  const product = PRODUCTS.find(p => p.id === id);
   const current = cart[id] || 0;
-  let next = current + delta;
+  const next = current + delta;
 
-  if (delta < 0 && next < product.minQty) {
+  if (next <= 0) {
     delete cart[id];
   } else {
-    cart[id] = Math.max(product.minQty, next);
+    cart[id] = next;
   }
 
   renderProducts();
@@ -167,7 +166,7 @@ function openCart() {
         <div class="cart-item-row">
           <div>
             <strong>${p.name}</strong><br>
-            <small>${qty} dona × ${formatSum(p.price)}</small>
+            <small>${qty} paket × ${formatSum(p.price)}</small>
           </div>
           <strong>${formatSum(sub)}</strong>
         </div>
@@ -193,7 +192,7 @@ async function submitOrder(e) {
   const name = document.getElementById("cust-name").value.trim();
   const phone = document.getElementById("cust-phone").value.trim();
   const delivery = document.getElementById("cust-delivery").value;
-  const address = document.getElementById("cust-address").value.trim() || "Ko‘rsatilmagan";
+  const address = document.getElementById("cust-address").value.trim();
 
   let orderLines = "";
   let totalSum = 0;
@@ -203,16 +202,16 @@ async function submitOrder(e) {
     if (p) {
       const sub = p.price * qty;
       totalSum += sub;
-      orderLines += `• ${p.name}: ${qty} dona = ${formatSum(sub)}\n`;
+      orderLines += `• ${p.name}: ${qty} ta = ${formatSum(sub)}\n`;
     }
   }
 
-  const text = `🌹 YANGI BUYURTMA!\n\n` +
+  const text = `💙 YANGI BUYURTMA (Ko‘k atirgul urug‘i)!\n\n` +
                `👤 Mijoz: ${name}\n` +
                `📞 Tel: ${phone}\n` +
-               `🚚 Usul: ${delivery}\n` +
-               `📍 Manzil/Izoh: ${address}\n\n` +
-               `🛒 Tanlangan gullar:\n${orderLines}\n` +
+               `📦 Yetkazish: ${delivery}\n` +
+               `📍 Manzil: ${address}\n\n` +
+               `🛒 Buyurtma:\n${orderLines}\n` +
                `💰 JAMI: ${formatSum(totalSum)}`;
 
   if (CONFIG.BOT_TOKEN === "BU_YERGA_BOT_TOKEN_YOZING") {
@@ -233,7 +232,7 @@ async function submitOrder(e) {
     });
 
     if (res.ok) {
-      alert("Buyurtmangiz qabul qilindi! Tez orada siz bilan bog‘lanamiz.");
+      alert("Buyurtmangiz qabul qilindi! Tez orada pochta/yetkazish bo‘yicha aloqaga chiqamiz.");
       cart = {};
       renderProducts();
       updateCartUI();
