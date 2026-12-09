@@ -1,8 +1,8 @@
 // ==========================================
 // 1. SOZLAMALAR (O'z ma'lumotlaringizni kiriting)
 // ==========================================
-const BOT_TOKEN = "SIZNING_BOT_TOKENINGIZ";
-const ADMIN_CHAT_ID = "SIZNING_CHAT_ID_RAQAMINGIZ";
+const BOT_TOKEN = "9297757439:AAFbU5HRVs8Z-JVAx4MV-oul5Rg4Kb9_5Sg";
+const ADMIN_CHAT_ID = "8615646891";
 
 function initShop() {
     let tg = null;
