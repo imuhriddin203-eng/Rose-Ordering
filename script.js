@@ -1,8 +1,8 @@
 // ==========================================
 // 1. SOZLAMALAR (O'z ma'lumotlaringizni kiriting)
 // ==========================================
-const BOT_TOKEN = "9297757439:AAFbU5HRVs8Z-JVAx4MV-oul5Rg4Kb9_5Sg";
-const ADMIN_CHAT_ID = "8615646891";
+const BOT_TOKEN = "9297757439:AAFH9Il0VUmO32nWrrcnFcQJc03TumbTZkw";
+const ADMIN_CHAT_ID = "6985431843";
 
 function initShop() {
     let tg = null;
